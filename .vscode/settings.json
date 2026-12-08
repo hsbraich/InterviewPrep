@@ -1,0 +1,4 @@
+{
+  "files.exclude": { "**/.sealed": true },
+  "search.exclude": { "**/.sealed": true }
+}

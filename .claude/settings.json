@@ -1,0 +1,30 @@
+{
+  "env": {
+    "PIPENV_VERBOSITY": "-1",
+    "PIPENV_MAX_DEPTH": "6"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "cd \"$CLAUDE_PROJECT_DIR\" && python tools/hook.py brief" }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "cd \"$CLAUDE_PROJECT_DIR\" && python tools/hook.py tick" }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(pipenv run academy:*)",
+      "Read(.sealed/**)",
+      "Write(.sealed/**)",
+      "Edit(.sealed/**)"
+    ]
+  }
+}

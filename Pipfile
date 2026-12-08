@@ -1,0 +1,16 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+academy = {path = ".", editable = true}
+pyyaml = "*"
+pytest = "*"
+fastapi = "*"
+httpx = "*"
+pytest-asyncio = "*"
+psycopg = {extras = ["binary"], version = "*"}
+
+[requires]
+python_version = "3.12"

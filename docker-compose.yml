@@ -1,0 +1,21 @@
+# Optional PostgreSQL for SQL exercises. Start it with `pipenv run academy db up`.
+services:
+  postgres:
+    image: postgres:16
+    container_name: academy-postgres
+    environment:
+      POSTGRES_USER: academy
+      POSTGRES_PASSWORD: academy
+      POSTGRES_DB: academy
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - academy-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U academy -d academy"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  academy-pgdata:

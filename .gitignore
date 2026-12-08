@@ -1,0 +1,12 @@
+.sealed/
+.claude/settings.local.json
+.academy-python
+__pycache__/
+.pytest_cache/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+.DS_Store
+Thumbs.db
